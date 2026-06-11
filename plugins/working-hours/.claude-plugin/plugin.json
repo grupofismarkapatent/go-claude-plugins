@@ -1,0 +1,10 @@
+{
+  "name": "working-hours",
+  "version": "0.1.0",
+  "description": "Time-aware assistant behavior: greet according to the actual clock and your team's configured working hours, and guard risky production actions based on business-hours policy.",
+  "author": {
+    "name": "Grup Ofis",
+    "url": "https://github.com/grupofismarkapatent"
+  },
+  "license": "MIT"
+}
