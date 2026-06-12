@@ -1,0 +1,16 @@
+{
+  "description": "Injects the current local time and day into context on every user prompt, so time-aware greetings and business-hours checks never rely on the assistant remembering to check the clock.",
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"${CLAUDE_PLUGIN_ROOT}/hooks-handlers/inject-time.sh\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}

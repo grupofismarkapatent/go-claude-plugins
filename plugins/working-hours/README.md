@@ -4,8 +4,14 @@ Time-aware assistant behavior for Claude Code: greetings that match the actual c
 
 ## What it does
 
-- **Time-aware greetings** — Claude checks the real local time (not just the date) at session start *and* close, and greets accordingly. No more "good evening" during lunch, no more morning greetings reused in an evening sign-off.
+- **Clock injection hook (v0.2)** — a `UserPromptSubmit` hook injects the current local time and day into Claude's context on every message. Claude doesn't have to *remember* to check the clock; it always sees it. Costs ~15 tokens per message, makes no API calls.
+- **Time-aware greetings** — greetings and sign-offs match the actual local time and your team's schedule. No more "good evening" during lunch, no more morning greetings reused in an evening sign-off.
 - **Business-hours guard** — production-affecting actions (prod merges, deploys, prod DB writes — you define the list) follow a configurable policy: only outside working hours, only inside, or always-confirm. Ambiguous approvals ("ok", "yes") never authorize a guarded action implicitly.
+
+> **Windows note:** the hook script runs via `bash`, which is available on Windows through Git Bash (ships with Git for Windows). If you don't have Git Bash, add an equivalent PowerShell hook to your settings instead:
+> ```json
+> { "type": "command", "shell": "powershell", "command": "$t = Get-Date -Format 'dddd HH:mm (dd.MM.yyyy)'; @{hookSpecificOutput=@{hookEventName='UserPromptSubmit'; additionalContext=\"Current local time: $t\"}} | ConvertTo-Json -Compress" }
+> ```
 
 ## Install
 

@@ -53,14 +53,22 @@ Notes on fields:
 
 ## 2. Checking the clock — the part everyone gets wrong
 
-The system prompt typically gives you the **date but not the time of day**. Never guess the time. Fetch it from the shell when needed:
+The system prompt typically gives you the **date but not the time of day**. Never guess the time.
 
-- PowerShell: `Get-Date -Format "HH:mm"`
+**This plugin ships a `UserPromptSubmit` hook** that injects a line like `Current local time: Friday 10:57 (12.06.2026)` into context on every user message — so the current time is always in front of you. Read it from there; no command needed. (The injection costs ~15 tokens per message and makes no API calls.)
+
+If the hook line is absent (hook disabled, or the skill is used standalone), fall back to the shell:
+
 - POSIX: `date +%H:%M`
+- PowerShell: `Get-Date -Format "HH:mm"`
 
 Don't show this command's output to the user; just use it.
 
+> Why a hook and not just an instruction? We shipped v0.1 as instruction-only ("check the clock before greeting") and still got it wrong — discipline-based rules degrade over long sessions. Structural injection doesn't.
+
 **Check the clock at session start AND at session close.** Long sessions drift: a session opened in the morning often ends in the afternoon or evening. The single most common failure mode of time-aware greetings is reusing the session-start time in the sign-off.
+
+**Sign-offs are read later than they are written.** A "good evening" written at 18:00 may be read the next morning. If the session is likely to be picked up later, prefer a neutral close ("talk soon", "ready when you are") over a time-of-day farewell.
 
 Also check the **day of week** — weekend days (per `workdays`) count as off-hours for both greetings and guarded actions.
 
@@ -99,3 +107,5 @@ Before performing anything matching `guardedActions.examples` (or anything of th
 - **Greeting from habit, not from the clock.** If you haven't fetched the time this turn, don't emit a time-of-day greeting.
 - **Treating a vague "ok" as a deploy approval.** Scope creep on approvals is how production incidents happen during lunch.
 - **Hard-coding the schedule in prompts or memory.** Schedules change; keep them in the config file so the whole team shares one source of truth.
+- **Time-of-day farewells in sessions that get resumed.** The user reads your sign-off when they return — possibly the next morning. Neutral closes are safer.
+- **Relying on discipline where structure is available.** "Remember to check the clock" failed us three times before we added the injection hook. If a rule keeps being violated, automate it instead of restating it.

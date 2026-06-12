@@ -6,14 +6,14 @@
   },
   "metadata": {
     "description": "Battle-tested Claude Code plugins from a real software team — distilled from months of daily multi-machine, multi-agent use. Generic, configurable, no company internals.",
-    "version": "0.1.0"
+    "version": "0.2.0"
   },
   "plugins": [
     {
       "name": "working-hours",
       "source": "./plugins/working-hours",
-      "description": "Time-aware assistant behavior: greet according to the actual clock and your team's configured working hours, and guard risky production actions based on business-hours policy.",
-      "version": "0.1.0",
+      "description": "Time-aware assistant behavior: a clock-injection hook plus configurable working-hours greetings and a business-hours guard for risky production actions.",
+      "version": "0.2.0",
       "author": {
         "name": "Grup Ofis",
         "url": "https://github.com/grupofismarkapatent"
